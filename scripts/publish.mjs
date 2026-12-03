@@ -127,7 +127,7 @@ function encryptHtmlFile(plainPath, outDir, outName, pageTitle) {
       "--remember",
       "30",
       "--template-title",
-      `${pageTitle} · Domus`,
+      "Artefacto protegido · Domus",
       "--template-instructions",
       "Ingresa la contraseña para ver este artefacto.",
       "--template-button",
