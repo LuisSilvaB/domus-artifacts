@@ -1,0 +1,9 @@
+{
+  "name": "domus-artifacts",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "marked": "^18.4.0",
+    "staticrypt": "^3.5.4"
+  }
+}
