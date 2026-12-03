@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html class="staticrypt-html" lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <title>/*[|template_title|]*/0</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- do not cache this page -->
+        <meta http-equiv="cache-control" content="max-age=0" />
+        <meta http-equiv="cache-control" content="no-cache" />
+        <meta http-equiv="expires" content="0" />
+        <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
+        <meta http-equiv="pragma" content="no-cache" />
+
+        <style>
+            *, *::before, *::after {
+                box-sizing: border-box;
+            }
+
+            .staticrypt-html,
+            .staticrypt-body {
+                height: 100%;
+                margin: 0;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                background: #f6f7f9;
+                color: #111827;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            .hidden {
+                display: none !important;
+            }
+
+            .staticrypt-spinner-container {
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .staticrypt-spinner {
+                width: 28px;
+                height: 28px;
+                border: 2.5px solid #e5e7eb;
+                border-top-color: #111827;
+                border-radius: 50%;
+                animation: staticrypt-spin 0.7s linear infinite;
+            }
+
+            @keyframes staticrypt-spin {
+                to { transform: rotate(360deg); }
+            }
+
+            .staticrypt-content {
+                min-height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 24px 16px;
+            }
+
+            .staticrypt-page {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .staticrypt-form {
+                background: #ffffff;
+                border: 1px solid #e5e7eb;
+                border-radius: 16px;
+                padding: 32px 28px 28px;
+                box-shadow: 0 10px 30px -12px rgba(17, 24, 39, 0.12);
+            }
+
+            .domus-brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+
+            .domus-badge {
+                width: 36px;
+                height: 36px;
+                border-radius: 10px;
+                background: #111827;
+                color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .domus-brand-name {
+                font-size: 15px;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+                color: #111827;
+            }
+
+            .domus-brand-sub {
+                font-size: 12px;
+                color: #6b7280;
+            }
+
+            .staticrypt-instructions {
+                margin-bottom: 20px;
+            }
+
+            .staticrypt-title {
+                margin: 0 0 6px;
+                font-size: 20px;
+                font-weight: 600;
+                letter-spacing: -0.02em;
+                color: #111827;
+            }
+
+            .staticrypt-subtitle {
+                margin: 0;
+                font-size: 14px;
+                line-height: 1.5;
+                color: #6b7280;
+            }
+
+            .staticrypt-password-container {
+                position: relative;
+                display: flex;
+                align-items: center;
+                background: #ffffff;
+                border: 1px solid #d1d5db;
+                border-radius: 10px;
+                transition: border-color 0.15s ease, box-shadow 0.15s ease;
+                margin-bottom: 10px;
+            }
+
+            .staticrypt-password-container:focus-within {
+                border-color: #111827;
+                box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+            }
+
+            .staticrypt-password-container.has-error {
+                border-color: #dc2626;
+                box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+            }
+
+            #staticrypt-password {
+                width: 100%;
+                border: 0;
+                background: transparent;
+                padding: 12px 44px 12px 14px;
+                font-size: 15px;
+                color: #111827;
+                outline: 0;
+            }
+
+            #staticrypt-password::placeholder {
+                color: #9ca3af;
+            }
+
+            .staticrypt-toggle-btn {
+                position: absolute;
+                right: 6px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: transparent;
+                border: 0;
+                padding: 6px;
+                border-radius: 8px;
+                cursor: pointer;
+                color: #6b7280;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .staticrypt-toggle-btn:hover {
+                color: #111827;
+                background: #f3f4f6;
+            }
+
+            .staticrypt-error {
+                margin: 0 0 12px;
+                font-size: 13px;
+                color: #dc2626;
+                min-height: 18px;
+            }
+
+            label.staticrypt-remember {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin: 0 0 18px;
+                font-size: 13px;
+                color: #4b5563;
+                cursor: pointer;
+                user-select: none;
+            }
+
+            .staticrypt-remember input[type="checkbox"] {
+                width: 16px;
+                height: 16px;
+                accent-color: #111827;
+                cursor: pointer;
+                margin: 0;
+            }
+
+            .staticrypt-decrypt-button {
+                width: 100%;
+                border: 0;
+                border-radius: 10px;
+                background: #111827;
+                color: #ffffff;
+                padding: 12px 16px;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: background-color 0.15s ease, opacity 0.15s ease;
+            }
+
+            .staticrypt-decrypt-button:hover {
+                background: #1f2937;
+            }
+
+            .staticrypt-decrypt-button:disabled {
+                opacity: 0.65;
+                cursor: wait;
+            }
+
+            .staticrypt-footer {
+                margin-top: 16px;
+                text-align: center;
+                font-size: 12px;
+                color: #9ca3af;
+            }
+
+            @keyframes staticrypt-shake {
+                0%, 100% { transform: translateX(0); }
+                20%, 60% { transform: translateX(-5px); }
+                40%, 80% { transform: translateX(5px); }
+            }
+
+            .shake {
+                animation: staticrypt-shake 0.28s ease;
+            }
+        </style>
+    </head>
+
+    <body class="staticrypt-body">
+        <div id="staticrypt_loading" class="staticrypt-spinner-container">
+            <div class="staticrypt-spinner"></div>
+        </div>
+
+        <div id="staticrypt_content" class="staticrypt-content hidden">
+            <div class="staticrypt-page">
+                <div class="staticrypt-form">
+                    <div class="domus-brand">
+                        <div class="domus-badge" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="domus-brand-name">Domus</div>
+                            <div class="domus-brand-sub">Artefactos cifrados</div>
+                        </div>
+                    </div>
+
+                    <div class="staticrypt-instructions">
+                        <h1 class="staticrypt-title">/*[|template_title|]*/0</h1>
+                        <p class="staticrypt-subtitle">/*[|template_instructions|]*/0</p>
+                    </div>
+
+                    <form id="staticrypt-form" action="#" method="post">
+                        <div id="password-box" class="staticrypt-password-container">
+                            <input
+                                id="staticrypt-password"
+                                type="password"
+                                name="password"
+                                placeholder="/*[|template_placeholder|]*/0"
+                                autocomplete="current-password"
+                                autofocus
+                            />
+
+                            <button
+                                type="button"
+                                id="toggle-password"
+                                class="staticrypt-toggle-btn"
+                                aria-label="/*[|template_toggle_show|]*/0"
+                                title="/*[|template_toggle_show|]*/0"
+                            >
+                                <svg id="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                                </svg>
+                                <svg id="icon-eye-on" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <p id="staticrypt-error" class="staticrypt-error hidden" role="alert"></p>
+
+                        <label id="staticrypt-remember-label" class="staticrypt-remember hidden">
+                            <input id="staticrypt-remember" type="checkbox" name="remember" />
+                            <span>/*[|template_remember|]*/0</span>
+                        </label>
+
+                        <button type="submit" id="decrypt-btn" class="staticrypt-decrypt-button">
+                            /*[|template_button|]*/0
+                        </button>
+                    </form>
+                </div>
+                <div class="staticrypt-footer">Cifrado en cliente · AES-256</div>
+            </div>
+        </div>
+
+        <script>
+            const staticryptInitiator = /*[|js_staticrypt|]*/ 0;
+            const templateError = "/*[|template_error|]*/0",
+                templateToggleAltShow = "/*[|template_toggle_show|]*/0",
+                templateToggleAltHide = "/*[|template_toggle_hide|]*/0",
+                isRememberEnabled = /*[|is_remember_enabled|]*/ 0,
+                staticryptConfig = /*[|staticrypt_config|]*/ 0;
+
+            const templateConfig = {
+                rememberExpirationKey: "staticrypt_expiration",
+                rememberPassphraseKey: "staticrypt_passphrase",
+                replaceHtmlCallback: null,
+                clearLocalStorageCallback: null,
+            };
+
+            const staticrypt = staticryptInitiator.init(staticryptConfig, templateConfig);
+
+            window.onload = async function () {
+                const { isSuccessful } = await staticrypt.handleDecryptOnLoad();
+                if (!isSuccessful) {
+                    document.getElementById("staticrypt_loading").classList.add("hidden");
+                    document.getElementById("staticrypt_content").classList.remove("hidden");
+                    document.getElementById("staticrypt-password").focus();
+                    if (isRememberEnabled) {
+                        document.getElementById("staticrypt-remember-label").classList.remove("hidden");
+                    }
+                }
+            };
+
+            const passwordInput = document.getElementById("staticrypt-password");
+            const passwordBox = document.getElementById("password-box");
+            const errorEl = document.getElementById("staticrypt-error");
+            const toggleBtn = document.getElementById("toggle-password");
+            const eyeOff = document.getElementById("icon-eye-off");
+            const eyeOn = document.getElementById("icon-eye-on");
+            const submitBtn = document.getElementById("decrypt-btn");
+
+            toggleBtn.addEventListener("click", function () {
+                const show = passwordInput.type === "password";
+                passwordInput.type = show ? "text" : "password";
+                eyeOff.classList.toggle("hidden", show);
+                eyeOn.classList.toggle("hidden", !show);
+                const label = show ? templateToggleAltHide : templateToggleAltShow;
+                toggleBtn.setAttribute("aria-label", label);
+                toggleBtn.setAttribute("title", label);
+            });
+
+            passwordInput.addEventListener("input", function () {
+                passwordBox.classList.remove("has-error", "shake");
+                errorEl.classList.add("hidden");
+            });
+
+            document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
+                e.preventDefault();
+                submitBtn.disabled = true;
+                try {
+                    const password = passwordInput.value;
+                    const isRememberChecked = document.getElementById("staticrypt-remember").checked;
+                    const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, isRememberChecked);
+                    if (!isSuccessful) {
+                        errorEl.textContent = templateError;
+                        errorEl.classList.remove("hidden");
+                        passwordBox.classList.add("has-error");
+                        passwordBox.classList.remove("shake");
+                        void passwordBox.offsetWidth;
+                        passwordBox.classList.add("shake");
+                        passwordInput.select();
+                    }
+                } finally {
+                    submitBtn.disabled = false;
+                }
+            });
+        </script>
+    </body>
+</html>

@@ -8,6 +8,7 @@ const repoRoot = path.resolve(import.meta.dirname, "..");
 const srcDir = path.join(repoRoot, "src");
 const manifestPath = path.join(srcDir, "manifest.json");
 const passFile = path.join(os.homedir(), ".config", "domus-artifacts-pass");
+const templatePath = path.join(repoRoot, "scripts", "login-template.html");
 const staticryptBin = path.join(repoRoot, "node_modules", ".bin", "staticrypt");
 const baseUrl = "https://luissilvab.github.io/domus-artifacts";
 
@@ -123,17 +124,21 @@ function encryptHtmlFile(plainPath, outDir, outName, pageTitle) {
       plainPath,
       "-d",
       outDir,
+      "-t",
+      templatePath,
       "--short",
       "--remember",
       "30",
       "--template-title",
       "Artefacto protegido · Domus",
+      "--template-placeholder",
+      "Contraseña",
       "--template-instructions",
-      "Ingresa la contraseña para ver este artefacto.",
+      "Ingresa la contraseña para desbloquear este documento.",
       "--template-button",
       "Desbloquear",
       "--template-remember",
-      "Recordar en este navegador",
+      "Recordar en este navegador (30 días)",
       "--template-error",
       "Contraseña incorrecta",
     ],
@@ -183,7 +188,7 @@ try {
 }
 
 // 3. Commit and push only encrypted HTML + repo config
-execFileSync("git", ["add", ".gitignore", ".nojekyll", "package.json", "bun.lock", "scripts/publish.mjs", "index.html", `${slug}.html`], {
+execFileSync("git", ["add", ".gitignore", ".nojekyll", "package.json", "bun.lock", "scripts/publish.mjs", "scripts/login-template.html", "index.html", `${slug}.html`], {
   cwd: repoRoot,
   stdio: "inherit",
 });
